@@ -1,383 +1,772 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grammar Editing Practice</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Editing Lab</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #10152f, #273b70);
-    color: white;
-    min-height: 100vh;
-    padding: 25px;
-}
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #10152f, #273b70);
+            color: white;
+            min-height: 100vh;
+            padding: 25px;
+        }
 
-.container {
-    max-width: 850px;
-    margin: auto;
-}
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
 
-header {
-    text-align: center;
-    padding: 20px;
-}
+        header {
+            text-align: center;
+            padding: 16px 20px;
+        }
 
-header h1 {
-    font-size: 32px;
-    color: #80eaff;
-}
+        header h1 {
+            font-size: 32px;
+            color: #80eaff;
+            margin: 0 0 8px;
+        }
 
-header p {
-    color: #cbd5ff;
-}
+        header p {
+            color: #cbd5ff;
+            margin: 0;
+        }
 
-.panel {
-    background: #202c50;
-    padding: 25px;
-    border-radius: 18px;
-    box-shadow: 0 8px 25px #0005;
-}
+        .panel {
+            background: #202c50;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #0005;
+        }
 
-.top {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-}
+        .top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
 
-.info {
-    background: #34466f;
-    padding: 10px 15px;
-    border-radius: 10px;
-}
+        .info {
+            background: #34466f;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-.question {
-    background: #29395f;
-    border: 1px solid #465b8c;
-    padding: 17px;
-    border-radius: 12px;
-    margin: 15px 0;
-}
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #141c38;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
 
-.question p {
-    line-height: 1.5;
-}
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #67d9f5, #62e6a5);
+            transition: width 0.3s ease;
+        }
 
-input {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border: 2px solid #6379aa;
-    border-radius: 8px;
-    background: #101a35;
-    color: white;
-    font-size: 16px;
-    outline: none;
-}
+        .round-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
 
-input:focus {
-    border-color: #80eaff;
-}
+        .round-tab {
+            background: #29395f;
+            color: #cbd5ff;
+            border: 1px solid #465b8c;
+            padding: 7px 12px;
+            margin: 0;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-.feedback {
-    margin-top: 12px;
-    padding: 12px;
-    border-radius: 8px;
-    display: none;
-    line-height: 1.5;
-}
+        .round-tab:hover {
+            background: #344876;
+            color: #ffffff;
+        }
 
-.correct {
-    background: #174c3b;
-    color: #a6ffd8;
-}
+        .round-tab.active {
+            background: #67d9f5;
+            color: #102039;
+            border-color: #67d9f5;
+        }
 
-.wrong {
-    background: #59303a;
-    color: #ffd0d0;
-}
+        .round-tab.completed {
+            border-color: #62e6a5;
+        }
 
-button {
-    border: none;
-    padding: 13px 20px;
-    margin: 8px 5px 0 0;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    background: #67d9f5;
-    color: #102039;
-}
+        .question {
+            background: #29395f;
+            border: 1px solid #465b8c;
+            padding: 17px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
 
-button:hover {
-    background: #a0edff;
-}
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
 
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
+        .question p {
+            line-height: 1.5;
+            margin: 10px 0 12px;
+            font-size: 17px;
+        }
 
-#result {
-    margin-top: 20px;
-    font-size: 20px;
-    text-align: center;
-    color: #80eaff;
-    font-weight: bold;
-}
+        .hint-btn {
+            background: #3b4f7d;
+            color: #ffe28a;
+            padding: 6px 11px;
+            margin: 0;
+            font-size: 12px;
+            border-radius: 7px;
+        }
 
-footer {
-    text-align: center;
-    color: #b8c5e8;
-    margin-top: 20px;
-    font-size: 13px;
-}
-</style>
+        .hint-btn:hover {
+            background: #4b6399;
+        }
+
+        .hint-box {
+            display: none;
+            margin-top: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: #333f68;
+            color: #ffe9a6;
+            font-size: 13px;
+            border-left: 3px solid #ffd166;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 2px solid #6379aa;
+            border-radius: 8px;
+            background: #101a35;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #80eaff;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .correct {
+            background: #174c3b;
+            color: #a6ffd8;
+        }
+
+        .wrong {
+            background: #59303a;
+            color: #ffd0d0;
+        }
+
+        .corrected-preview {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #e4f7ff;
+        }
+
+        button {
+            border: none;
+            padding: 13px 20px;
+            margin: 8px 5px 0 0;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #67d9f5;
+            color: #102039;
+        }
+
+        button:hover {
+            background: #a0edff;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 19px;
+            text-align: center;
+            color: #80eaff;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .review-list {
+            text-align: left;
+            margin-top: 18px;
+        }
+
+        .review-item {
+            background: #29395f;
+            border-left: 4px solid #ff7777;
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: normal;
+            color: #eef3ff;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .summary-card {
+            background: #29395f;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #cbd5ff;
+        }
+
+        .summary-card strong {
+            display: block;
+            color: #80eaff;
+            font-size: 18px;
+            margin-top: 4px;
+        }
+
+        footer {
+            text-align: center;
+            color: #b8c5e8;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+    </style>
 </head>
 
 <body>
-<div class="container">
+    <div class="container">
 
-<header>
-    <h1>✏️ Grammar Editing Lab</h1>
-    <p>Find the mistake. Correct the sentence. Earn your marks!</p>
-</header>
+        <header>
+            <h1>✍️ English Editing Lab</h1>
+            <p>Find the mistake. Correct the sentence. Earn your marks!</p>
+        </header>
 
-<div class="panel">
+        <div class="panel">
 
-    <div class="top">
-        <div class="info" id="round">Round 1 of 4</div>
-        <div class="info" id="score">Score: 0 / 5</div>
+            <div class="top">
+                <div class="info" id="round">Round 1 of 4</div>
+                <div class="info" id="score">Score: 0 / 5</div>
+                <div class="info" id="streak">🔥 Streak: 0</div>
+                <div class="info" id="timer">⏱️ 00:00</div>
+                <div class="info" id="bestScore">🏆 Best: —</div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="round-tabs" id="roundTabs"></div>
+
+            <h2 id="roundTitle">Basic Grammar</h2>
+            <p>Each sentence has ONE mistake. Type the correct word or phrase below (press Enter to jump to the next box).</p>
+
+            <div id="questions"></div>
+
+            <div style="text-align:center">
+                <button id="checkBtn" onclick="checkAnswers()">✓ Check Answers</button>
+                <button id="nextBtn" onclick="nextRound()" disabled>Next Round →</button>
+                <button onclick="restart()">↻ Restart</button>
+            </div>
+
+            <div id="result"></div>
+
+        </div>
+
+        <footer>Grammar Editing Lab | Practice makes progress 📚</footer>
     </div>
 
-    <h2 id="roundTitle">Basic Grammar</h2>
-    <p>Each sentence has ONE mistake. Type the correct word or phrase below.</p>
+    <script>
+        const rounds = [
+            {
+                title: "Basic Grammar",
+                questions: [
+                    {
+                        sentence: "She go to school every day.",
+                        answer: "goes",
+                        accept: ["goes"],
+                        hint: "Check subject-verb agreement with 'She' in simple present tense.",
+                        corrected: "She <b>goes</b> to school every day.",
+                        explanation: "With 'she', use the verb 'goes' in the simple present tense."
+                    },
+                    {
+                        sentence: "He don't like playing cricket.",
+                        answer: "doesn't",
+                        accept: ["doesn't", "does not"],
+                        hint: "Singular third-person subjects ('He') use 'does', not 'do'.",
+                        corrected: "He <b>doesn't</b> like playing cricket.",
+                        explanation: "With 'he', use 'doesn't' instead of 'don't'."
+                    },
+                    {
+                        sentence: "They was watching television.",
+                        answer: "were",
+                        accept: ["were"],
+                        hint: "'They' is plural—choose the matching past form of 'be'.",
+                        corrected: "They <b>were</b> watching television.",
+                        explanation: "Use 'were' with the subject 'they'."
+                    },
+                    {
+                        sentence: "I has completed my homework.",
+                        answer: "have",
+                        accept: ["have"],
+                        hint: "Which auxiliary verb pairs with 'I' in the present perfect?",
+                        corrected: "I <b>have</b> completed my homework.",
+                        explanation: "Use 'have' with the subject 'I'."
+                    },
+                    {
+                        sentence: "The sun rise in the east.",
+                        answer: "rises",
+                        accept: ["rises"],
+                        hint: "'The sun' is a singular subject expressing a universal fact.",
+                        corrected: "The sun <b>rises</b> in the east.",
+                        explanation: "A singular subject takes a verb ending in -s in the simple present tense."
+                    }
+                ]
+            },
+            {
+                title: "Tenses and Verbs",
+                questions: [
+                    {
+                        sentence: "Yesterday, I go to the market.",
+                        answer: "went",
+                        accept: ["went"],
+                        hint: "Notice the time word 'Yesterday'—change the verb to past tense.",
+                        corrected: "Yesterday, I <b>went</b> to the market.",
+                        explanation: "'Yesterday' indicates the past tense. Use 'went'."
+                    },
+                    {
+                        sentence: "She is write a letter.",
+                        answer: "writing",
+                        accept: ["writing"],
+                        hint: "Present continuous tense needs 'is' + verb-ing.",
+                        corrected: "She is <b>writing</b> a letter.",
+                        explanation: "After 'is', use the -ing form: writing."
+                    },
+                    {
+                        sentence: "He have finished his work.",
+                        answer: "has",
+                        accept: ["has"],
+                        hint: "Look at the auxiliary verb after 'He'.",
+                        corrected: "He <b>has</b> finished his work.",
+                        explanation: "Use 'has' with 'he'."
+                    },
+                    {
+                        sentence: "We will went to Chennai tomorrow.",
+                        answer: "go",
+                        accept: ["go"],
+                        hint: "Modal verbs like 'will' are always followed by the base verb.",
+                        corrected: "We will <b>go</b> to Chennai tomorrow.",
+                        explanation: "After 'will', use the base form of the verb."
+                    },
+                    {
+                        sentence: "I am knowing the answer.",
+                        answer: "know",
+                        accept: ["know"],
+                        hint: "'Know' is a stative verb and shouldn't be in continuous form here.",
+                        corrected: "I <b>know</b> the answer.",
+                        explanation: "'Know' is generally not used in the continuous form here."
+                    }
+                ]
+            },
+            {
+                title: "Articles and Prepositions",
+                questions: [
+                    {
+                        sentence: "She is a honest girl.",
+                        answer: "an",
+                        accept: ["an"],
+                        hint: "Listen to the starting sound of 'honest' (the 'h' is silent).",
+                        corrected: "She is <b>an</b> honest girl.",
+                        explanation: "Use 'an' before a vowel sound. 'Honest' begins with a vowel sound."
+                    },
+                    {
+                        sentence: "He is good in mathematics.",
+                        answer: "at",
+                        accept: ["at"],
+                        hint: "Which preposition commonly pairs with 'good' for skills/subjects?",
+                        corrected: "He is good <b>at</b> mathematics.",
+                        explanation: "The correct expression is 'good at mathematics'."
+                    },
+                    {
+                        sentence: "I have been waiting since two hours.",
+                        answer: "for",
+                        accept: ["for"],
+                        hint: "'Two hours' is a duration of time, not a starting point.",
+                        corrected: "I have been waiting <b>for</b> two hours.",
+                        explanation: "Use 'for' with a period of time."
+                    },
+                    {
+                        sentence: "The book is in the table.",
+                        answer: "on",
+                        accept: ["on"],
+                        hint: "Think about the preposition for something resting on a surface.",
+                        corrected: "The book is <b>on</b> the table.",
+                        explanation: "Use 'on' when the book is resting on the surface of the table."
+                    },
+                    {
+                        sentence: "She goes to an university.",
+                        answer: "a",
+                        accept: ["a"],
+                        hint: "'University' starts with a 'yu' consonant sound.",
+                        corrected: "She goes to <b>a</b> university.",
+                        explanation: "Use 'a' before the 'yu' consonant sound in 'university'."
+                    }
+                ]
+            },
+            {
+                title: "Mixed Exam Practice",
+                questions: [
+                    {
+                        sentence: "Neither of the boys are present.",
+                        answer: "is",
+                        accept: ["is"],
+                        hint: "'Neither' is grammatically singular.",
+                        corrected: "Neither of the boys <b>is</b> present.",
+                        explanation: "'Neither' is singular, so use 'is'."
+                    },
+                    {
+                        sentence: "She did not went to school.",
+                        answer: "go",
+                        accept: ["go"],
+                        hint: "After 'did not', use the base form of the main verb.",
+                        corrected: "She did not <b>go</b> to school.",
+                        explanation: "After 'did not', use the base form of the verb."
+                    },
+                    {
+                        sentence: "Each student have a notebook.",
+                        answer: "has",
+                        accept: ["has"],
+                        hint: "'Each' treats every student individually (singular).",
+                        corrected: "Each student <b>has</b> a notebook.",
+                        explanation: "'Each' is singular, so use 'has'."
+                    },
+                    {
+                        sentence: "He is senior than me.",
+                        answer: "to",
+                        accept: ["to"],
+                        hint: "Words ending in -ior ('senior', 'junior') take a special preposition instead of 'than'.",
+                        corrected: "He is senior <b>to</b> me.",
+                        explanation: "The correct expression is 'senior to', not 'senior than'."
+                    },
+                    {
+                        sentence: "Unless you do not study, you will fail.",
+                        answer: "remove 'not'",
+                        accept: ["remove not", "remove 'not'", "omit not", "delete not", "do not", "unless you study"],
+                        hint: "'Unless' already means 'if not'—spot the double negative.",
+                        corrected: "<b>Unless you study</b>, you will fail.",
+                        explanation: "'Unless' already expresses a negative condition. Do not add 'not'."
+                    }
+                ]
+            }
+        ];
 
-    <div id="questions"></div>
+        const BEST_SCORE_KEY = "english_editing_lab_best_score";
 
-    <div style="text-align:center">
-        <button id="checkBtn" onclick="checkAnswers()">✓ Check Answers</button>
-        <button id="nextBtn" onclick="nextRound()" disabled>Next Round →</button>
-        <button onclick="restart()">↻ Restart</button>
-    </div>
+        let currentRound = 0;
+        let roundScores = Array(rounds.length).fill(null);
+        let roundMistakes = Array(rounds.length).fill(null).map(() => []);
+        let checked = false;
+        let streak = 0;
+        let bestStreak = 0;
+        let elapsedSeconds = 0;
+        let timerId = null;
 
-    <div id="result"></div>
+        function formatTime(secs) {
+            const mins = String(Math.floor(secs / 60)).padStart(2, "0");
+            const rem = String(secs % 60).padStart(2, "0");
+            return `${mins}:${rem}`;
+        }
 
-</div>
+        function startTimer() {
+            if (timerId) clearInterval(timerId);
+            timerId = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById("timer").textContent = `⏱️ ${formatTime(elapsedSeconds)}`;
+            }, 1000);
+        }
 
-<footer>Grammar Editing Lab | Practice makes progress 📚</footer>
-</div>
+        function stopTimer() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        }
 
-<script>
+        function updateBestScoreDisplay() {
+            const saved = localStorage.getItem(BEST_SCORE_KEY);
+            document.getElementById("bestScore").textContent =
+                saved !== null ? `🏆 Best: ${saved} / 20` : "🏆 Best: —";
+        }
 
-const rounds = [
-{
-title: "Basic Grammar",
-questions: [
-["She go to school every day.", "goes",
- "With 'she', use the verb 'goes' in the simple present tense."],
-["He don't like playing cricket.", "doesn't",
- "With 'he', use 'doesn't' instead of 'don't'."],
-["They was watching television.", "were",
- "Use 'were' with the subject 'they'."],
-["I has completed my homework.", "have",
- "Use 'have' with the subject 'I'."],
-["The sun rise in the east.", "rises",
- "A singular subject takes a verb ending in -s in the simple present tense."]
-]
-},
-{
-title: "Tenses and Verbs",
-questions: [
-["Yesterday, I go to the market.", "went",
- "'Yesterday' indicates the past tense. Use 'went'."],
-["She is write a letter.", "writing",
- "After 'is', use the -ing form: writing."],
-["He have finished his work.", "has",
- "Use 'has' with 'he'."],
-["We will went to Chennai tomorrow.", "go",
- "After 'will', use the base form of the verb."],
-["I am knowing the answer.", "know",
- "'Know' is generally not used in the continuous form here."]
-]
-},
-{
-title: "Articles and Prepositions",
-questions: [
-["She is a honest girl.", "an",
- "Use 'an' before a vowel sound. 'Honest' begins with a vowel sound."],
-["He is good in mathematics.", "at",
- "The correct expression is 'good at mathematics'."],
-["I have been waiting since two hours.", "for",
- "Use 'for' with a period of time."],
-["The book is on the table.", "on",
- "This sentence is correct, but every question needs a mistake."
-].map((q, i) => i === 3 ? ["The book is in the table.", "on",
- "Use 'on' when the book is resting on the surface of the table."] : q),
-["She goes to an university.", "a",
- "Use 'a' before the 'yu' consonant sound in 'university'."]
-]
-},
-{
-title: "Mixed Exam Practice",
-questions: [
-["Neither of the boys are present.", "is",
- "'Neither' is singular, so use 'is'."],
-["She did not went to school.", "go",
- "After 'did not', use the base form of the verb."],
-["Each student have a notebook.", "has",
- "'Each' is singular, so use 'has'."],
-["He is senior than me.", "to",
- "The correct expression is 'senior to', not 'senior than'."],
-["Unless you do not study, you will fail.", "remove 'not'",
- "'Unless' already expresses a negative condition. Do not add 'not'."]
-]
-}
-];
+        function renderRoundTabs() {
+            const tabs = document.getElementById("roundTabs");
+            tabs.innerHTML = "";
+            rounds.forEach((r, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "round-tab";
+                if (idx === currentRound) btn.classList.add("active");
+                if (roundScores[idx] !== null) btn.classList.add("completed");
 
-let currentRound = 0;
-let totalScore = 0;
-let checked = false;
+                const scoreSuffix = roundScores[idx] !== null ? ` (${roundScores[idx]}/5)` : "";
+                btn.textContent = `${idx + 1}. ${r.title}${scoreSuffix}`;
+                btn.onclick = () => {
+                    currentRound = idx;
+                    loadRound();
+                };
+                tabs.appendChild(btn);
+            });
+        }
 
-function loadRound() {
-    checked = false;
-    const round = rounds[currentRound];
+        function updateProgress() {
+            const completedCount = roundScores.filter(s => s !== null).length;
+            const pct = Math.round((completedCount / rounds.length) * 100);
+            document.getElementById("progressFill").style.width = `${pct}%`;
+        }
 
-    document.getElementById("round").textContent =
-        `Round ${currentRound + 1} of ${rounds.length}`;
+        function loadRound() {
+            checked = false;
+            const round = rounds[currentRound];
 
-    document.getElementById("roundTitle").textContent = round.title;
-    document.getElementById("score").textContent = "Score: 0 / 5";
-    document.getElementById("result").textContent = "";
-    document.getElementById("checkBtn").disabled = false;
-    document.getElementById("nextBtn").disabled = true;
+            document.getElementById("round").textContent =
+                `Round ${currentRound + 1} of ${rounds.length}`;
+            document.getElementById("roundTitle").textContent = round.title;
+            document.getElementById("score").textContent =
+                roundScores[currentRound] !== null
+                    ? `Score: ${roundScores[currentRound]} / 5`
+                    : "Score: 0 / 5";
+            document.getElementById("result").textContent = "";
+            document.getElementById("checkBtn").disabled = false;
+            document.getElementById("nextBtn").disabled = true;
+            document.getElementById("nextBtn").textContent =
+                currentRound === rounds.length - 1 ? "See Final Result" : "Next Round →";
 
-    const area = document.getElementById("questions");
-    area.innerHTML = "";
+            renderRoundTabs();
+            updateProgress();
 
-    round.questions.forEach((q, i) => {
-        area.innerHTML += `
+            const area = document.getElementById("questions");
+            area.innerHTML = "";
+
+            round.questions.forEach((q, i) => {
+                area.innerHTML += `
         <div class="question">
-            <strong>Question ${i + 1}</strong>
-            <p>${q[0]}</p>
+            <div class="question-header">
+                <strong>Question ${i + 1}</strong>
+                <button type="button" class="hint-btn" onclick="toggleHint(${i})">💡 Hint</button>
+            </div>
+            <p>${q.sentence}</p>
+            <div class="hint-box" id="hint${i}">${q.hint}</div>
             <label for="answer${i}">Your correction:</label>
-            <input id="answer${i}" placeholder="Type the correct word or phrase">
+            <input id="answer${i}" placeholder="Type the correct word or phrase" onkeydown="handleKey(event, ${i})">
             <div class="feedback" id="feedback${i}"></div>
         </div>`;
-    });
-}
+            });
 
-function normalize(text) {
-    return text.toLowerCase()
-        .trim()
-        .replace(/[.!?,]/g, "")
-        .replace(/\s+/g, " ");
-}
-
-function checkAnswers() {
-    if (checked) return;
-
-    const questions = rounds[currentRound].questions;
-    let score = 0;
-    let unanswered = false;
-
-    questions.forEach((q, i) => {
-        const input = document.getElementById("answer" + i);
-        const feedback = document.getElementById("feedback" + i);
-        const answer = normalize(input.value);
-        const correct = normalize(q[1]);
-
-        feedback.style.display = "block";
-
-        if (!answer) {
-            unanswered = true;
-            feedback.className = "feedback wrong";
-            feedback.innerHTML =
-                "⚠️ No answer entered. Correct answer: <b>" +
-                q[1] + "</b><br>" + q[2];
-            input.style.borderColor = "#ff7777";
-        }
-        else if (answer === correct) {
-            score++;
-            feedback.className = "feedback correct";
-            feedback.innerHTML =
-                "✓ Correct! Well done!";
-            input.style.borderColor = "#62e6a5";
-        }
-        else {
-            feedback.className = "feedback wrong";
-            feedback.innerHTML =
-                "✗ Not quite! Correct answer: <b>" +
-                q[1] + "</b><br>Explanation: " + q[2];
-            input.style.borderColor = "#ff7777";
+            const firstInput = document.getElementById("answer0");
+            if (firstInput) firstInput.focus();
         }
 
-        input.disabled = true;
-    });
+        function toggleHint(index) {
+            const box = document.getElementById("hint" + index);
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        }
 
-    totalScore += score;
-    checked = true;
+        function handleKey(event, index) {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            const nextInput = document.getElementById("answer" + (index + 1));
+            if (nextInput) {
+                nextInput.focus();
+            } else {
+                checkAnswers();
+            }
+        }
 
-    document.getElementById("score").textContent =
-        `Score: ${score} / 5`;
+        function normalize(text) {
+            return text.toLowerCase()
+                .trim()
+                .replace(/[.!?,']/g, "")
+                .replace(/\s+/g, " ");
+        }
 
-    document.getElementById("result").textContent =
-        `You scored ${score} out of 5! ${
-            score === 5 ? "🏆 Perfect round!" :
-            score >= 3 ? "👏 Good effort!" :
-            "📚 Keep practising!"
-        }`;
+        function checkAnswers() {
+            if (checked) return;
 
-    document.getElementById("checkBtn").disabled = true;
-    document.getElementById("nextBtn").disabled = false;
+            const questions = rounds[currentRound].questions;
+            let score = 0;
+            const mistakes = [];
 
-    if (currentRound === rounds.length - 1) {
-        document.getElementById("nextBtn").textContent = "See Final Result";
-    }
-}
+            questions.forEach((q, i) => {
+                const input = document.getElementById("answer" + i);
+                const feedback = document.getElementById("feedback" + i);
+                const rawAnswer = input.value.trim();
+                const answer = normalize(rawAnswer);
+                const accepted = q.accept.map(normalize);
 
-function nextRound() {
-    if (!checked) return;
+                feedback.style.display = "block";
 
-    if (currentRound < rounds.length - 1) {
-        currentRound++;
-        document.getElementById("nextBtn").textContent = "Next Round →";
+                if (!answer) {
+                    streak = 0;
+                    feedback.className = "feedback wrong";
+                    feedback.innerHTML =
+                        `⚠️ No answer entered. Correct answer: <b>${q.answer}</b><br>${q.explanation}` +
+                        `<div class="corrected-preview">✓ ${q.corrected}</div>`;
+                    input.style.borderColor = "#ff7777";
+                    mistakes.push({ sentence: q.sentence, yours: "(blank)", answer: q.answer, explanation: q.explanation });
+                } else if (accepted.includes(answer)) {
+                    score++;
+                    streak++;
+                    if (streak > bestStreak) bestStreak = streak;
+                    feedback.className = "feedback correct";
+                    feedback.innerHTML =
+                        `✓ Correct! Well done!` +
+                        `<div class="corrected-preview">${q.corrected}</div>`;
+                    input.style.borderColor = "#62e6a5";
+                } else {
+                    streak = 0;
+                    feedback.className = "feedback wrong";
+                    feedback.innerHTML =
+                        `✗ Not quite! Correct answer: <b>${q.answer}</b><br>Explanation: ${q.explanation}` +
+                        `<div class="corrected-preview">✓ ${q.corrected}</div>`;
+                    input.style.borderColor = "#ff7777";
+                    mistakes.push({ sentence: q.sentence, yours: rawAnswer, answer: q.answer, explanation: q.explanation });
+                }
+
+                input.disabled = true;
+            });
+
+            roundScores[currentRound] = score;
+            roundMistakes[currentRound] = mistakes;
+            checked = true;
+
+            document.getElementById("score").textContent = `Score: ${score} / 5`;
+            document.getElementById("streak").textContent = `🔥 Streak: ${streak}`;
+
+            document.getElementById("result").textContent =
+                `You scored ${score} out of 5! ${score === 5 ? "🏆 Perfect round!" :
+                    score >= 3 ? "👏 Good effort!" :
+                        "📚 Keep practising!"
+                }`;
+
+            document.getElementById("checkBtn").disabled = true;
+            document.getElementById("nextBtn").disabled = false;
+            renderRoundTabs();
+            updateProgress();
+        }
+
+        function nextRound() {
+            if (!checked) return;
+
+            if (currentRound < rounds.length - 1) {
+                currentRound++;
+                loadRound();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            stopTimer();
+            const totalScore = roundScores.reduce((sum, s) => sum + (s || 0), 0);
+            const allMistakes = roundMistakes.flat();
+
+            const prevBest = Number(localStorage.getItem(BEST_SCORE_KEY) || 0);
+            if (totalScore > prevBest) {
+                localStorage.setItem(BEST_SCORE_KEY, String(totalScore));
+            }
+            updateBestScoreDisplay();
+
+            document.getElementById("questions").innerHTML = "";
+            document.getElementById("roundTitle").textContent = "🏆 Final Results";
+            document.getElementById("round").textContent = "Completed!";
+            document.getElementById("score").textContent = `Total: ${totalScore} / 20`;
+            document.getElementById("checkBtn").disabled = true;
+            document.getElementById("nextBtn").disabled = true;
+
+            let reviewHtml = "";
+            if (allMistakes.length > 0) {
+                reviewHtml = `<div class="review-list"><h3>📝 Mistakes to Review (${allMistakes.length})</h3>` +
+                    allMistakes.map(m => `
+                        <div class="review-item">
+                            <div><strong>Sentence:</strong> ${m.sentence}</div>
+                            <div><strong>Your answer:</strong> ${m.yours} &nbsp;|&nbsp; <strong>Correct:</strong> ${m.answer}</div>
+                            <div>${m.explanation}</div>
+                        </div>
+                    `).join("") +
+                    `</div>`;
+            } else {
+                reviewHtml = `<p style="color:#62e6a5;margin-top:14px;">🌟 Zero mistakes across all 20 questions!</p>`;
+            }
+
+            document.getElementById("result").innerHTML = `
+                You completed all 20 questions!
+                <div class="summary-grid">
+                    <div class="summary-card">Final Score<strong>${totalScore} / 20 (${totalScore * 5}%)</strong></div>
+                    <div class="summary-card">Total Time<strong>${formatTime(elapsedSeconds)}</strong></div>
+                    <div class="summary-card">Best Streak<strong>🔥 ${bestStreak}</strong></div>
+                </div>
+                ${reviewHtml}
+            `;
+        }
+
+        function restart() {
+            currentRound = 0;
+            roundScores = Array(rounds.length).fill(null);
+            roundMistakes = Array(rounds.length).fill(null).map(() => []);
+            streak = 0;
+            bestStreak = 0;
+            elapsedSeconds = 0;
+            document.getElementById("streak").textContent = "🔥 Streak: 0";
+            document.getElementById("timer").textContent = "⏱️ 00:00";
+            startTimer();
+            loadRound();
+        }
+
+        updateBestScoreDisplay();
+        startTimer();
         loadRound();
-    } else {
-        document.getElementById("questions").innerHTML = "";
-        document.getElementById("roundTitle").textContent = "🏆 Final Results";
-        document.getElementById("round").textContent = "Completed!";
-        document.getElementById("score").textContent =
-            `Total: ${totalScore} / 20`;
-
-        document.getElementById("result").innerHTML =
-            `You completed all 20 questions!<br>
-             Final score: ${totalScore} / 20<br>
-             Percentage: ${totalScore * 5}%`;
-
-        document.getElementById("checkBtn").disabled = true;
-        document.getElementById("nextBtn").disabled = true;
-    }
-}
-
-function restart() {
-    currentRound = 0;
-    totalScore = 0;
-    document.getElementById("nextBtn").textContent = "Next Round →";
-    loadRound();
-}
-
-loadRound();
-
-</script>
+    </script>
 </body>
+
 </html>
